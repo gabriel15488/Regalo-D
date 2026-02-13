@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¿Quieres ser mi Valentine?</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #ffdae0;
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            z-index: 10;
+        }
+
+        h1 { color: #d63384; }
+        
+        .buttons {
+            margin-top: 20px;
+        }
+
+        button {
+            padding: 10px 25px;
+            font-size: 18px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        #siBtn {
+            background-color: #ff4d6d;
+            color: white;
+            margin-right: 10px;
+        }
+
+        #noBtn {
+            background-color: #adb5bd;
+            color: white;
+            position: relative;
+        }
+
+        /* Corazones flotantes */
+        .heart {
+            position: absolute;
+            color: #ff4d6d;
+            font-size: 20px;
+            animation: float 4s linear infinite;
+            opacity: 0;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="mainCard">
+        <h1 id="pregunta">¿Quieres ser mi Valentine, <span id="nombreDestino"></span>?</h1>
+        <p>De: <span id="nombreOrigen"></span></p>
+        <div class="buttons">
+            <button id="siBtn">SÍ</button>
+            <button id="noBtn">NO</button>
+        </div>
+    </div>
+
+    <script>
+        // 1. Obtener datos de la URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const de = urlParams.get('from') || 'Alguien';
+        const para = urlParams.get('to') || 'Ti';
+        const tipo = urlParams.get('tipo') || 'especial';
+
+        document.getElementById('nombreOrigen').innerText = de;
+        document.getElementById('nombreDestino').innerText = para;
+
+        const siBtn = document.getElementById('siBtn');
+        const noBtn = document.getElementById('noBtn');
+
+        // 2. Lógica del botón NO (se mueve al intentar tocarlo)
+        noBtn.addEventListener('mouseover', () => {
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+            noBtn.style.position = 'absolute';
+            noBtn.style.left = x + 'px';
+            noBtn.style.top = y + 'px';
+        });
+
+        // 3. Lógica del botón SÍ
+        siBtn.addEventListener('click', () => {
+            document.getElementById('mainCard').innerHTML = `
+                <h1>¡Gracias por aceptar! 💕</h1>
+                <p>Eres la mejor ${tipo} del mundo.</p>
+                <p>¡Te amo infinitamente, ${para}!</p>
+                <br>
+                <small>Creado por Gabriel Posligua</small>
+            `;
+            iniciarLluviaCorazones();
+        });
+
+        // 4. Animación de corazones
+        function iniciarLluviaCorazones() {
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.classList.add('heart');
+                heart.innerHTML = '❤️';
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.animationDuration = (Math.random() * 2 + 3) + 's';
+                document.body.appendChild(heart);
+                setTimeout(() => heart.remove(), 4000);
+            }, 300);
+        }
+    </script>
+</body>
+</html>
